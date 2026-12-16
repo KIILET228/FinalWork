@@ -1,0 +1,50 @@
+<UserControl x:Class="ChudoObuv.Pages.ProductSelectionPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ChudoObuv.Controls"
+             FontFamily="Calibri">
+    <Grid Margin="20,16,20,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{StaticResource SecondaryBrush}"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Поиск товара по наименованию:"
+                           FontSize="12"
+                           Foreground="{StaticResource MutedTextBrush}" />
+                <TextBox x:Name="SearchTextBox"
+                         TextChanged="SearchTextBox_TextChanged"
+                         ToolTip="Введите часть наименования товара" />
+                <TextBlock Text="Нажмите на карточку товара, чтобы открыть форму просмотра, выбрать размер и количество пар."
+                           FontSize="12"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           Margin="0,6,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+                <ItemsControl x:Name="ProductsItems">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <controls:ProductCard ProductSelected="ProductCard_ProductSelected" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            <TextBlock x:Name="EmptyText"
+                       Visibility="Collapsed"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="18"
+                       Foreground="{StaticResource MutedTextBrush}"
+                       Text="Товары с указанным наименованием не найдены. Измените поисковый запрос." />
+        </Grid>
+    </Grid>
+</UserControl>

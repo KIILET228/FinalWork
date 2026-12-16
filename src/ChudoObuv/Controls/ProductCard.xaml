@@ -1,0 +1,79 @@
+<UserControl x:Class="ChudoObuv.Controls.ProductCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Calibri">
+    <Border Margin="0,0,0,10"
+            Padding="12"
+            CornerRadius="8"
+            BorderBrush="{StaticResource AccentBrush}"
+            BorderThickness="1"
+            Cursor="Hand"
+            MouseLeftButtonUp="CardBorder_MouseLeftButtonUp">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="White" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsLowStock}" Value="True">
+                        <Setter Property="Background" Value="{StaticResource LowStockBrush}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Width="132"
+                    Height="132"
+                    Background="White"
+                    CornerRadius="6"
+                    ClipToBounds="True">
+                <Image Source="{Binding ImageSource}"
+                       Stretch="Uniform"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+            </Border>
+
+            <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding ManufacturerAndName}"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextBrush}"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding CategoryLine}"
+                           FontSize="14"
+                           Foreground="{StaticResource TextBrush}"
+                           Margin="0,4,0,0" />
+                <TextBlock Text="{Binding StockLine}"
+                           FontSize="14"
+                           Foreground="{StaticResource TextBrush}"
+                           Margin="0,2,0,0" />
+                <TextBlock Text="{Binding CompositionLine}"
+                           FontSize="13"
+                           Foreground="{StaticResource TextBrush}"
+                           TextWrapping="Wrap"
+                           TextTrimming="CharacterEllipsis"
+                           MaxHeight="40"
+                           Margin="0,2,0,0"
+                           ToolTip="{Binding Composition}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" VerticalAlignment="Center" MinWidth="150">
+                <TextBlock Text="{Binding PriceDisplay}"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextBrush}"
+                           HorizontalAlignment="Right" />
+                <TextBlock Text="{Binding DiscountLabel}"
+                           FontSize="12"
+                           Foreground="{StaticResource TextBrush}"
+                           Opacity="0.8"
+                           HorizontalAlignment="Right" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
